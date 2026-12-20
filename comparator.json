@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RudinChallenge",
+  "solution_module": "RudinSolution",
+  "theorem_names": [
+    "RudinPalomar.strong_ranges",
+    "RudinPalomar.superStrong_ranges",
+    "RudinPalomar.unique_ranges",
+    "RudinPalomar.moderate_step",
+    "RudinPalomar.window_suffices",
+    "RudinPalomar.finite_criterion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,137 @@
+version: "v0.4"
+project:
+  name: Strong and super-strong Rudin on two ranges and a finite criterion
+  description: >-
+    Count the squares among the first N terms of an arithmetic progression
+    with integer start a and positive integer step q. The progression 1 + 24j
+    attains the maximum for 6 ≤ N ≤ 157 and for N ≥ 17877. At jumps in
+    the ranges 8 ≤ N ≤ 156 and N ≥ 18096, where 24N − 23 is a square,
+    the maximizers are exactly (q, a) = (24b², b²) for positive integers b.
+    Squarefree gcd gives uniqueness. Three bounds on an individual step
+    give further comparisons. The joint unrestricted statement is equivalent
+    to the absence of a bounded primitive tie at two consecutive jumps.
+    A second theorem reduces it to a finite exclusion for 21 square positions.
+    The latter exclusion is an explicit hypothesis. Neither finite test is
+    evaluated in the compared statements.
+  authors: [Adam Henriksson]
+  responsible_maintainers: [Adam Henriksson]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11B25", "11D09", "11G05"]
+sources:
+  - title: Strong and super-strong Rudin via a sharp span bound
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25350812"
+    location: "https://zenodo.org/records/25350812"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      v2, 17 December 2026. Research note in the deposit
+      “The strong and super-strong Rudin conjecture - Lean”.
+      Sections 7–11 give the ranges, individual-step bounds, exact test
+      at consecutive jumps and sufficient bounded exclusion.
+  - title: Rudin-verification-v1
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25316930"
+    location: "https://zenodo.org/records/25316930"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "v1, 17 December 2026. Initial sharp-span reduction."
+  - title: The Strong and Super-Strong Forms of Rudin's Conjecture
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25376544"
+    location: "https://zenodo.org/records/25376544"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: >-
+      v3, 18 December 2026. Theorems A and B give the unrestricted targets.
+      The revised weighted reduction and native evaluations in §§6–9
+      lie outside the six comparisons.
+  - title: Strong Rudin repository argument
+    authors: [Alexey Kravatskiy]
+    id: "https://github.com/alexlegeartis/RudinConjecture/tree/b9c7abe0cf099a56d608d5e65d6387a52e834277/strong"
+    type: other
+    relationship: adapts
+    note: "Sign estimates, elliptic tests on four positions and finite search methods."
+  - title: Strong Rudin on two ranges
+    authors: [Evan Sinclair Smith]
+    id: "https://github.com/evnsnclr/rudin-strong-palomar/tree/77dfc92971b0f27c2cb73943a06252f36877703b"
+    type: other
+    relationship: adapts
+    note: "The estimates and short searches are adapted to the inclusive span bound, including ties at twenty hits."
+  - title: On a conjecture of Rudin on squares in arithmetic progressions
+    authors: [Enrique González-Jiménez, Xavier Xarles]
+    id: "doi:10.1112/S1461157013000259"
+    location: "https://doi.org/10.1112/S1461157013000259"
+    type: paper
+    relationship: background
+    note: "Theorem 1 covers the small cases through length 52."
+related_formalizations:
+  - id: "https://zenodo.org/records/25350812"
+    relationship: adapts
+    note: "Rudin-Lean.zip, Lean 4.34.1. The proof sources are ported to the module system on 4.35.0. The challenge uses independent definitions and gives a single uniform bound for the finite criterion."
+  - id: "https://github.com/evnsnclr/rudin-strong-palomar/tree/77dfc92971b0f27c2cb73943a06252f36877703b"
+    relationship: builds-on
+    note: "The Pivot modules supply explicit estimates and certificates. The OAI subtree includes Smith’s thirteen compatibility edits."
+  - id: "https://github.com/alexlegeartis/RudinConjecture/tree/dc7ea4188c1b8a3605b9d451f88418ac24a5f52c/lean/RudinABC"
+    relationship: other
+    note: "The archived development fetched six files from this library. Three new modules implement the required interfaces using Mathlib and Pivot. No abc theorem is assumed."
+  - id: "https://github.com/vincentkoc/solved-conjectures/tree/1b550b81d0bfb47077a068c22091aa87aa14c66e/research/wikipedia/rudin-squares"
+    relationship: builds-on
+    note: "Prior formalization of primitive progressions and canonical windows via the Pivot development."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/RudinsConjecture.lean"
+    relationship: adapts
+    note: "Counting and extremal conventions in the upstream developments. The challenge uses signed starts and positive steps."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumberTheory/Diophantine/SquaresProgression.lean"
+    relationship: adapts
+    note: "The factorization and four-square descent in Rudin/FourAP.lean adapt the PaperLib proof."
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal"
+    relationship: builds-on
+    note: "Cyclic and spectral estimates and their Lean dependencies. Both original archive revisions are recorded in THIRD_PARTY.md."
+status:
+  scope: >-
+    Six compared theorems. The first four have explicit ranges or step
+    bounds. The fifth is a sufficient condition and the sixth is an
+    equivalence. The unrestricted conjunction is not asserted separately.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.3 Astra]
+      framework: OpenAI
+      tool_setup: "AI assistance with the research, programs and draft. The preprint identifies this model as the principal AI contributor to the proof."
+      cost: {wall_time: not tracked, spend_usd: not tracked, hardware: not tracked}
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: "Source port, comparison statements and proofs, local checks and submission documentation."
+      cost: {wall_time: not tracked, spend_usd: not tracked, hardware: not tracked}
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The six statements follow v2. The challenge counts integer progressions
+    directly. The finite criterion uses a uniform upper bound of 10^954
+    in place of the sharper internal cutoff. The sufficient window uses
+    z_i ≤ 90i. The stricter window z_i < 73i for positive i and the 444
+    native evaluations reported in v3 are outside this comparison.
+review:
+  status: self-assessed
+  notes: >-
+    The complete source closure was compiled locally with Lean 4.35.0.
+    All six solution declarations report only propext, Classical.choice
+    and Quot.sound. Independent human review of the port remains open.
+alignment:
+  namespace: RudinPalomar
+  statements:
+    - {source: "v2, §7, Theorem A on the stated ranges", lean: RudinPalomar.strong_ranges, module: RudinSolution, status: proved}
+    - {source: "v2, §7, Theorem B on the stated jumps", lean: RudinPalomar.superStrong_ranges, module: RudinSolution, status: proved}
+    - {source: "v2, §7, squarefree gcd consequence", lean: RudinPalomar.unique_ranges, module: RudinSolution, status: proved}
+    - {source: "v2, §§8–9, bounds on the original step", lean: RudinPalomar.moderate_step, module: RudinSolution, status: proved}
+    - {source: "v2, §11.1, sufficiency of the bounded exclusion", lean: RudinPalomar.window_suffices, module: RudinSolution, status: proved}
+    - {source: "v2, §10, consecutive jumps with the uniform step bound", lean: RudinPalomar.finite_criterion, module: RudinSolution, status: proved}

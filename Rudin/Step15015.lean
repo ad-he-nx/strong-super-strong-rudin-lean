@@ -1,0 +1,25 @@
+/- Module and visibility declarations added for Lean 4.35.0. -/
+module
+
+public import Rudin.Stencil
+
+@[expose] public section
+
+
+namespace Rudin.Stencil
+
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 8192
+
+def st15015 : List Mask := [
+  ⟨17,13,0x1a317,0x3e8c5f462fa317d18be8c5f462fa317d18be8c5f462fa317d18be8c5f462fa317d18be8c5f462fa317d18be8c5f462fa317⟩,
+  ⟨19,4,0x30af3,0xaf3615e6c2bcd8579b0af3615e6c2bcd8579b0af3615e6c2bcd8579b0af3615e6c2bcd8579b0af3615e6c2bcd8579b0af3⟩,
+  ⟨23,17,0x5335f,0x50facca1f59943eb3287d6650facca1f59943eb3287d6650facca1f59943eb3287d6650facca1f59943eb3287d6650facca1⟩,
+  ⟨29,4,0x13d122f3,0x27a245e73d122f39e89179cf448bce7a245e73d122f39e89179cf448bce7a245e73d122f39e89179cf448bce7a245e73d122f3⟩,
+  ⟨31,17,0x121d47b7,0x4ede2b849dbc57093b78ae1276f15c24ede2b849dbc57093b78ae1276f15c24ede2b849dbc57093b78ae1276f15c24ede2b849⟩,
+  ⟨37,21,0x165e211e9b,0xdd978847a6ecbc423d3765e211e9bb2f108f4dd978847a6ecbc423d3765e211e9bb2f108f4dd978847a6ecbc423d3765e211e9b⟩,
+  ⟨41,32,0x1b382b50737,0xdf67056a0e6fb382b50737d9c15a839bece0ad41cdf67056a0e6fb382b50737d9c15a839bece0ad41cdf67056a0e6fb382b50737⟩]
+
+theorem step15015 : run 15015 st15015 = true := by decide +kernel
+
+end Rudin.Stencil
