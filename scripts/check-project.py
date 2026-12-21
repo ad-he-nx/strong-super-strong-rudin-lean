@@ -13,6 +13,8 @@ import re
 import sys
 import tomllib
 
+import build_batches
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ("Rudin", "Pivot", "OAI", "RudinABC")
 EXPECTED = {"propext", "Classical.choice", "Quot.sound"}
@@ -80,7 +82,13 @@ def main():
                 queue.append(dep)
     require(closure == set(texts) - {challenge, "Audit"}, "Unexpected solution dependencies.")
     manifest = json.loads((ROOT / "lake-manifest.json").read_text())
-    lake = tomllib.loads((ROOT / "lakefile.toml").read_text())
+    lakefile = (ROOT / "lakefile.toml").read_text(encoding="utf-8")
+    lake = tomllib.loads(lakefile)
+    local = closure - {solution}
+    graph = {n: set(build_batches.IMPORT.findall(texts[n])) & local for n in local}
+    require(lake.get("weakLeanArgs") == ["-j1"], "Check the Lean thread limit.")
+    require(lake.get("lean_lib") == tomllib.loads(build_batches.render(graph))["lean_lib"],
+            "Build order is stale. Run python3 scripts/build_batches.py --write.")
     require(manifest["name"] == lake["name"], "Package names differ.")
     pins = {d["name"]: d["rev"] for d in manifest["packages"]}
     require(all(re.fullmatch("[0-9a-f]{40}", rev) for rev in pins.values()),

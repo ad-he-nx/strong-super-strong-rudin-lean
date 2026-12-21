@@ -65,6 +65,10 @@ lake build RudinChallenge RudinSolution
 python3 scripts/check-axioms.py
 ```
 
+The [Lake configuration](lakefile.toml) builds the 2,477 local dependencies of `RudinSolution` in batches of at most six modules. Each batch waits for the preceding batch through Lake’s `needs` field. The `-j1` option gives each compiler one Lean worker. These settings apply to a plain `lake build RudinSolution`, including the build in Palomar’s verifier. The optional `LEAN_NUM_THREADS=1` setting above further limits Lake on smaller machines. Mathlib, kernel replay and the independent checkers have their own resource requirements.
+
+The build order is generated from the local imports. After changing those imports, run `python3 scripts/build_batches.py --write` and then `python3 scripts/check-project.py`. The latter checks that every local dependency appears in the expected batch. An early change can cause later batches to rebuild.
+
 The certificate files are expensive to recheck. Allow several hours on a machine with limited parallelism. The six proof holes in `RudinChallenge.lean` specify the questions for Comparator. [Audit.lean](Audit.lean) imports only the solution.
 
 For the comparison, use a Linux host with Bubblewrap and support for unprivileged user namespaces.
